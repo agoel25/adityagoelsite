@@ -9,11 +9,12 @@ title = "Aditya Goel"
 
 
 ## Profile Configurations
+# The home page is now layouts/index.html (attention-sphere hero); these params are kept for the theme only.
 [params.profile]
   portrait = "images/try.jpg"
   firstname = "Aditya"
   lastname = "Goel"
-  title = "Software Engineer and ML Researcher"
+  title = "Software Engineer"
   bio = """A Computer Science student and International Scholar at [**UBC**](https://www.cs.ubc.ca/), with a proven track-record in software engineering, infrastructure, and machine learning.
 
 Interned as a software engineer at, [**Shopify**](https://www.shopify.com/), [**Electronic Arts**](https://www.ea.com/) and [**Rivian**](https://rivian.com/). Other experiences include building a [**HFT order matching system**](https://github.com/agoel25/quantaTrader) in C++ and my own [**GPT model**](https://github.com/agoel25/myGPT) in PyTorch from scratch, open source contributions, and teaching the algorithms and data structures course at UBC.
@@ -33,5 +34,5 @@ Always looking for the next challenge to grow my skills, please feel free to rea
 
 ## Footer Configurations
 [params.footer]
-  copyright = "© 2024 Aditya Goel"
+  copyright = "© 2026 Aditya Goel"
   poweredBy = false

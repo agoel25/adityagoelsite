@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aditya Goel</title>
+<meta name="description" content="Aditya Goel: software engineer at EvenUp working on AI for legal workflows. Previously machine learning at Shopify, and computer science at UBC.">
+<meta name="theme-color" content="#040507">
+<meta property="og:title" content="Aditya Goel">
+<meta property="og:description" content="Software engineer working on machine learning systems, with a soft spot for the math underneath.">
+<meta property="og:url" content="https://adityagoel.me/">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://adityagoel.me/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<section class="hero" id="hero" aria-label="Introduction">
+<canvas id="gl" role="img" aria-label="Tokens on a sphere clustering under self-attention"></canvas>
+<div class="ui">
+<nav class="top" aria-label="Main"><a href="#work">Work</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+<div class="intro" id="intro">
+<h1>Aditya Goel</h1>
+<p>I'm a software engineer at <b>EvenUp</b>, building AI for legal intake and case workflows. Before that I worked on generative recommendation at <b>Shopify</b> and studied computer science at <b>UBC</b>. I like fast systems and the math underneath machine learning.</p>
+<div class="links"><a href="https://github.com/agoel25">GitHub</a><a href="https://www.linkedin.com/in/agoel25/">LinkedIn</a><a href="#contact">Email</a></div>
+</div>
+<div class="bl">
+<div class="eq">ẋ<sub>i</sub> = P<sup>⊥</sup><sub>x<sub>i</sub></sub> <i>Σ<sub>j</sub> softmax<sub>j</sub>(β⟨x<sub>i</sub>, x<sub>j</sub>⟩) x<sub>j</sub></i></div>
+<dl class="read" aria-label="Simulation readouts">
+<dt>layer</dt><dd id="r-l">0</dd>
+<dt>tokens</dt><dd id="r-t">0</dd>
+<dt>scores / s</dt><dd id="r-s">0</dd>
+<dt>attention entropy</dt><dd id="r-h">–</dd>
+<dt>clusters ≈ N·e<sup>−H</sup></dt><dd id="r-k">–</dd>
+</dl>
+</div>
+<div class="ctrl">
+<label class="beta" for="beta">β<input id="beta" type="range" min="2" max="30" step="0.5" value="12"><output id="bval" for="beta">12.0</output></label>
+<button class="btn" id="newb" type="button">New sequence</button>
+</div>
+<p class="cap" id="cap">Live self-attention on your GPU: <span id="c-n">4,096</span> tokens attend to each other every frame and pull into clusters, like tokens deep inside a transformer. <span id="c-h">Hover to query them, drag to spin.</span> <a href="https://arxiv.org/abs/2312.10794">Model: Geshkovski et al., 2023</a></p>
+</div>
+</section>
+
+<main>
+<section class="sec" id="now" style="--dot:var(--peri)" aria-labelledby="now-l">
+<h2 class="lab" id="now-l">01 <span>Now</span></h2>
+<div>
+<p class="lede">Software Engineer at EvenUp, on the AI Intake &amp; Case Workflows team.</p>
+<p class="sub">Building AI for legal intake and case workflows.</p>
+<p class="meta">Toronto · since Nov 2026</p>
+</div>
+</section>
+
+<section class="sec" id="work" style="--dot:var(--orchid)" aria-labelledby="work-l">
+<h2 class="lab" id="work-l">02 <span>Before</span></h2>
+<ul class="rows">
+<li><h3>Shopify <span>· Machine Learning Engineer Intern</span></h3><span class="meta">May – Aug 2026</span><p>Generative Foundation Models team, working on sequence models for recommendation.</p></li>
+<li><h3>Shopify <span>· Software Engineer Intern</span></h3><span class="meta">May – Aug 2025</span><p>ML &amp; Production Infrastructure.</p></li>
+<li><h3>Electronic Arts <span>· Software Engineer Intern</span></h3><span class="meta">May – Aug 2024</span><p>Backend &amp; Infrastructure, Vancouver.</p></li>
+<li><h3>Rivian <span>· Software Engineer Intern</span></h3><span class="meta">Sep 2023 – Apr 2024</span><p>Automation &amp; Computer Vision.</p></li>
+<li><h3>UBC <span>· Teaching Assistant</span></h3><span class="meta">2023 – 2024</span><p>Algorithms and data structures (CPSC 221) and discrete math (CPSC 121).</p></li>
+<li><h3>UBC <span>· BSc Computer Science (Honours)</span></h3><span class="meta">2026</span><p>Science Scholar.</p></li>
+</ul>
+</section>
+
+<section class="sec" id="projects" style="--dot:var(--coral)" aria-labelledby="proj-l">
+<h2 class="lab" id="proj-l">03 <span>Projects</span></h2>
+<div class="cards">
+<a class="card" href="https://github.com/agoel25/conformalQuant" style="--c:var(--peri)">
+<h3>conformalQuant</h3>
+<p>Does conformal prediction beat GARCH at forecasting daily return intervals through the 2008, 2020 and 2022 crashes? No, and the reason is structural.</p>
+<span class="stat">Winkler 0.199 (GARCH) vs 0.305 (best conformal)</span>
+<ul class="tags"><li>conformal prediction</li><li>GARCH</li><li>LSTM</li></ul>
+</a>
+<a class="card" href="https://github.com/agoel25/spamLLM" style="--c:var(--orchid)">
+<h3>spamLLM</h3>
+<p>A LLaMA-style decoder with grouped-query attention, RoPE and a KV cache, used as a Bayesian inverse classifier for spam.</p>
+<span class="stat">95% on Enron · LoRA on ~0.1% of weights</span>
+<ul class="tags"><li>transformers</li><li>LoRA</li><li>PyTorch</li></ul>
+</a>
+<a class="card" href="https://github.com/agoel25/quantaTrader" style="--c:var(--coral)">
+<h3>quantaTrader</h3>
+<p>A low-latency order matching engine in C++, the core of an exchange, built for high-frequency trading workloads.</p>
+<span class="stat">1M orders/s · ~1.5 µs average latency</span>
+<ul class="tags"><li>C++</li><li>low latency</li><li>market microstructure</li></ul>
+</a>
+<a class="card" href="https://github.com/agoel25/myGPT" style="--c:var(--amber)">
+<h3>myGPT</h3>
+<p>A GPT model built from scratch in PyTorch, to understand every piece of the stack.</p>
+<ul class="tags"><li>PyTorch</li><li>GPT</li></ul>
+</a>
+</div>
+</section>
+
+<section class="sec" id="contact" style="--dot:var(--amber)" aria-labelledby="contact-l">
+<h2 class="lab" id="contact-l">04 <span>Contact</span></h2>
+<div>
+<p class="lede">Always happy to talk about ML systems, attention, or a hard problem you're working on.</p>
+<div class="contact"><a href="mailto:agoel25@student.ubc.ca">Email</a><a href="https://github.com/agoel25">GitHub</a><a href="https://www.linkedin.com/in/agoel25/">LinkedIn</a></div>
+</div>
+</section>
+</main>
+
+<footer><span>© 2026 Aditya Goel</span><span>Hero: self-attention on a sphere, after <a href="https://arxiv.org/abs/2312.10794">Geshkovski et al.</a></span></footer>
+<script src="js/sphere.js"></script>
+</body>
+</html>
