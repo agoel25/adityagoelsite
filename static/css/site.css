@@ -1,0 +1,99 @@
+/* adityagoel.me
+   Hero: a transformer's self-attention run as a physical system (tokens on a sphere, Geshkovski et al. 2023).
+   Ground near-black, bone ink; accents are the token palette: periwinkle, orchid, coral, amber.
+   Type: Inter Tight for the name, Inter for text, JetBrains Mono for labels and readouts. */
+:root{color-scheme:dark;--bg:#040507;--ink:#eceae4;--dim:#a6a49e;--faint:#78776f;--line:rgba(236,234,228,.14);--peri:#6b85ff;--orchid:#cc75fa;--coral:#ff7a61;--amber:#ffc76b;--sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--gut:max(5vw,16px)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+::selection{background:rgba(204,117,250,.35)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;background:var(--bg)}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
+#gl:active{cursor:grabbing}
+.ui{position:absolute;inset:0;pointer-events:none}
+.top{position:absolute;top:0;right:0;display:flex;gap:0 clamp(16px,2.4vw,28px);padding:clamp(8px,2vw,20px) var(--gut)}
+.top a,.links a{pointer-events:auto;color:var(--dim);text-decoration:none;transition:color .2s;font-size:14px;padding:12px 0}
+.top a:hover,.links a:hover{color:var(--ink)}
+.intro{position:absolute;left:var(--gut);top:50%;transform:translateY(-50%);width:min(34rem,34vw)}
+.intro h1{margin:0 0 16px;font:600 clamp(40px,5vw,68px)/1.02 "Inter Tight",var(--sans);letter-spacing:-.025em;text-wrap:balance}
+.intro p{margin:0;color:var(--dim);font-size:clamp(16px,1.2vw,17px);max-width:32em;text-wrap:pretty}
+.intro p b{color:var(--ink);font-weight:500}
+.links{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:8px}
+.bl{position:absolute;left:var(--gut);bottom:clamp(12px,2.4vw,24px);display:flex;flex-direction:column;gap:10px}
+.read{display:grid;grid-template-columns:auto auto;justify-content:start;gap:0 18px;margin:0;font:400 13px/1.62 var(--mono);font-variant-numeric:tabular-nums}
+.read dt{color:var(--faint)}
+.read dd{margin:0;color:var(--dim);text-align:right;white-space:nowrap}
+.ctrl{position:absolute;right:var(--gut);bottom:clamp(12px,2.4vw,24px);display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.eq{font:400 13px/1.4 var(--mono);color:var(--faint);white-space:nowrap}
+.eq i{font-style:normal;color:var(--dim)}
+.beta{display:flex;align-items:center;gap:10px;pointer-events:auto;font:400 13px var(--mono);color:var(--dim);height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px}
+.beta output{width:3.2em;text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}
+.beta input{-webkit-appearance:none;appearance:none;width:120px;height:20px;background:transparent;margin:0;cursor:pointer}
+.beta input::-webkit-slider-runnable-track{height:2px;background:rgba(236,234,228,.28);border-radius:2px}
+.beta input::-moz-range-track{height:2px;background:rgba(236,234,228,.28);border-radius:2px}
+.beta input::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;margin-top:-6px;border-radius:50%;background:#f3d29a;border:0}
+.beta input::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#f3d29a;border:0}
+.btn{pointer-events:auto;font:500 13px/1 var(--sans);color:var(--ink);background:rgba(236,234,228,.04);border:1px solid var(--line);border-radius:999px;padding:0 16px;height:40px;cursor:pointer}
+.btn:hover{background:rgba(236,234,228,.09)}
+a:focus-visible,.btn:focus-visible,.beta input:focus-visible{outline:2px solid #9aa8ff;outline-offset:3px;border-radius:6px}
+.cap{position:absolute;margin:0;text-align:center;font-size:14px;line-height:1.55;color:var(--dim);text-wrap:balance}
+.cap a{pointer-events:auto;display:inline-block;color:var(--faint);text-decoration:underline;text-decoration-color:rgba(236,234,228,.25);text-underline-offset:3px;transition:color .2s}
+.cap a:hover{color:var(--ink)}
+.narrow .intro{top:auto;transform:none;width:auto;right:var(--gut)}
+.narrow .intro h1{font-size:clamp(34px,9vw,48px);margin-bottom:10px}
+.narrow .bl,.narrow .ctrl{display:none}
+.narrow .cap{font-size:13px}
+.nogl .cap,.nogl #gl,.nogl .bl,.nogl .ctrl{display:none}
+.nogl .hero{background:radial-gradient(circle at 69% 50%,rgba(110,130,230,.16),transparent 30%),var(--bg)}
+.nogl .intro{position:relative;top:auto;left:auto;transform:none;width:auto;max-width:34rem;margin:0 var(--gut);padding-top:22vh}
+.nogl .hero{height:auto;min-height:0;padding-bottom:12vh}
+
+/* ---------- page ---------- */
+main{max-width:1120px;margin:0 auto;padding:0 var(--gut)}
+.sec{display:grid;grid-template-columns:minmax(150px,1fr) 3fr;gap:24px clamp(24px,5vw,72px);padding:clamp(56px,9vw,104px) 0;border-top:1px solid var(--line);scroll-margin-top:8px}
+.sec:first-child{border-top:0}
+.lab{margin:0;font:400 13px/1.6 var(--mono);color:var(--faint);letter-spacing:.02em;display:flex;align-items:baseline;gap:10px;position:sticky;top:24px;align-self:start}
+.lab::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--dot,var(--peri));box-shadow:0 0 12px var(--dot,var(--peri));flex:none;transform:translateY(-1px)}
+.lab span{color:var(--dim)}
+.lede{margin:0 0 8px;font:500 clamp(22px,2.4vw,30px)/1.3 "Inter Tight",var(--sans);letter-spacing:-.01em;text-wrap:balance;max-width:28em}
+.lede a{text-decoration:none;background:linear-gradient(90deg,var(--peri),var(--orchid)) 0 100%/100% 1px no-repeat;padding-bottom:2px}
+.sub{margin:0;color:var(--dim);max-width:36em;text-wrap:pretty}
+.meta{font:400 13px/1.6 var(--mono);color:var(--faint);font-variant-numeric:tabular-nums}
+
+.rows{list-style:none;margin:0;padding:0}
+.rows li{display:grid;grid-template-columns:1fr auto;gap:2px 24px;padding:18px 0;border-top:1px solid var(--line)}
+.rows li:first-child{border-top:0;padding-top:4px}
+.rows h3{margin:0;font:500 17px/1.4 var(--sans)}
+.rows h3 span{color:var(--dim);font-weight:400}
+.rows p{grid-column:1/-1;margin:0;color:var(--dim);font-size:15px;max-width:40em}
+.rows .meta{text-align:right;white-space:nowrap}
+
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{position:relative;display:flex;flex-direction:column;gap:10px;padding:22px 22px 20px;border:1px solid var(--line);border-radius:14px;text-decoration:none;background:linear-gradient(180deg,rgba(236,234,228,.025),transparent);transition:border-color .25s,background .25s,transform .25s}
+.card:hover{border-color:rgba(236,234,228,.3);background:linear-gradient(180deg,rgba(236,234,228,.05),transparent);transform:translateY(-2px)}
+.card h3{margin:0;font:500 18px/1.3 "Inter Tight",var(--sans);display:flex;justify-content:space-between;gap:12px}
+.card h3::after{content:"↗";color:var(--faint);font:400 15px var(--mono);transition:color .25s,transform .25s}
+.card:hover h3::after{color:var(--ink);transform:translate(2px,-2px)}
+.card p{margin:0;color:var(--dim);font-size:15px;flex:1;text-wrap:pretty}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0;padding:0;list-style:none}
+.tags li{font:400 12px/1 var(--mono);color:var(--dim);padding:6px 8px;border-radius:6px;background:rgba(236,234,228,.05)}
+.card .stat{font:500 13px/1.4 var(--mono);color:var(--c,var(--amber))}
+
+.contact{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.contact a{display:inline-flex;align-items:center;height:42px;padding:0 18px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-size:15px;color:var(--ink);transition:background .2s,border-color .2s}
+.contact a:hover{background:rgba(236,234,228,.07);border-color:rgba(236,234,228,.3)}
+footer{max-width:1120px;margin:0 auto;padding:28px var(--gut) 40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;border-top:1px solid var(--line);font:400 13px/1.6 var(--mono);color:var(--faint)}
+footer a{color:var(--dim);text-decoration:none}
+footer a:hover{color:var(--ink)}
+
+@media (max-width:760px){
+.sec{grid-template-columns:1fr;gap:20px}
+.lab{position:static}
+.cards{grid-template-columns:1fr}
+.rows li{grid-template-columns:1fr}
+.rows .meta{text-align:left;grid-row:2}
+}
